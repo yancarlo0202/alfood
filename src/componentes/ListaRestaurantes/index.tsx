@@ -11,7 +11,7 @@ const ListaRestaurantes = () => {
   const [proximaPagina, setProximaPagina] = useState('')
 
   useEffect(() => {
-    axios.get<IPaginacao<IRestaurante>>('http://localhost:8080/api/v1/restaurantes/')
+    axios.get<IPaginacao<IRestaurante>>('http://localhost:8000/api/v1/restaurantes/')
       .then(resposta => {
         setRestaurantes(resposta.data.results)
         setProximaPagina(resposta.data.next)
